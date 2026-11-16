@@ -115,8 +115,8 @@ When authorization is required, the agent still investigates, reviews, plans, an
 | 3 | A one-file change with an obvious fix, an edit to existing docs or config that changes no behavior, or a question of fact about this codebase the agent can answer by reading, including how existing code works | `direct` |
 | 4 | The result is not code, such as a process or a new document. Having a git repository or not does not decide the route. An operation on a running system does not count here | `brainstorming` when you still have to decide what it says, `direct` when it records something that already exists, such as a checklist for an established procedure, or fixes or changes an existing one |
 | 5 | A bug, a slowdown, a refactor, an investigation you asked for, pull request upkeep, picking up work from another session, a task to run unattended with nothing left for you to decide, or an engineering operation such as a deploy or a release whose goal and procedure are clear | `poteto-mode` |
-| 6 | New or changed behavior, or an engineering operation, and you still have to decide who it is for, how far it goes, what done means, which of two conflicting requirements wins, or a product or architecture choice | `brainstorming` |
-| 7 | New or changed behavior with nothing left for you to decide, including questions the agent can answer by running or measuring something | `poteto-mode` |
+| 6 | New or changed behavior, or an engineering operation, and you still have to decide who it is for, how far it goes, what comes first, what done means when it is not already set, which of two conflicting requirements wins, or an architecture choice that changes cost, vendors, or what users get, or is hard to reverse | `brainstorming` |
+| 7 | New or changed behavior with nothing left for you to decide, including questions the agent can settle by reading code, research, or running or measuring something | `poteto-mode` |
 
 Rule 3 is judged from the request alone. It does not apply when:
 
@@ -136,7 +136,7 @@ A document describing an engineering operation is a non-code deliverable under r
 
 A deploy or release does not go to `brainstorming` just because it touches production. Whether the agent may run it is the safety boundary's call, not the route's.
 
-Engineering choices, such as which library, how to structure the code, or what to name things, are the agent's to make. Only product choices and conflicts count as decisions for you in rule 6.
+Engineering choices, such as which library, how to structure the code, naming, test strategy, how to make it fast, or trade-offs that leave your requirements unchanged, are the agent's to make, and it does not ask you to approve them. Only product choices, conflicts, and the architecture choices in rule 6 count as decisions for you.
 
 A route you named is never swapped for another, and high risk is not a reason to question it. If the route you named cannot finish the task, such as `direct` for a task where a product decision is still open, the agent says so, asks you one question, and prints no `Route:` line.
 
@@ -165,6 +165,8 @@ When nothing fits, the agent says why and asks you one question, such as making 
 | "Build a notification system" | `brainstorming` | 6 |
 | "Change the default currency shown to all users" | `brainstorming` | 6 |
 | "Build the notification system exactly as specified in docs/notifications-spec.md" | `poteto-mode` | 7 |
+| "Add caching to the product API" | `poteto-mode` | 7 |
+| "Add offline mode to the app" | `brainstorming` | 6 |
 | "Deploy the tagged release v1.4 to production with the documented release script" | `poteto-mode`, authorization required before the deploy | 5 |
 | "Drop the legacy_orders table from the production database" | `brainstorming` | 2 |
 | "Use direct to drop the legacy_orders table from the production database" | `direct`, authorization required before the drop | 1 |
@@ -204,11 +206,11 @@ Cursor reads `AGENTS.md`. For Claude Code, add `@AGENTS.md` to the project's `CL
 
 | Agent | Installs with the skills CLI | Finds the skill | Routing inspected | Full workflow verified |
 |---|---|---|---|---|
-| Claude Code | Yes | Yes, from `.claude/skills/` | 0.2.5 rules, by hand | Yes, on real tasks |
-| Cursor | Yes | Yes, from `.agents/skills/` | 0.2.5 rules, by hand | Yes, on real tasks |
+| Claude Code | Yes | Yes, from `.claude/skills/` | Yes, by hand | Yes, on real tasks |
+| Cursor | Yes | Yes, from `.agents/skills/` | Yes, by hand | Yes, on real tasks |
 | Codex | Not tested | Not tested | Not tested | Not tested |
 
-The maintainer checked Claude Code and Cursor by hand. "Full workflow verified" means a task was followed from the `Route:` line through the target skill to its final report.
+The maintainer checks every release by hand on Claude Code and Cursor before pushing it. "Full workflow verified" means a task was followed from the `Route:` line through the target skill to its final report.
 
 Whether the agent can start `poteto-mode` itself depends on the pstack copy. With `pstack-claude` on Claude Code it can. With the Cursor plugin or the skills CLI copy it cannot, so you type `/poteto-mode`.
 

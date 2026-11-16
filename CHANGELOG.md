@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.7
+
+### Changed
+
+- Rule 6 names priorities and acceptance criteria not already set as human decisions. An architecture choice is the human's only when it changes cost, vendors, or what users get, or is hard to reverse.
+- Rule 7 counts open questions that reading code or research can settle as nothing left to decide, alongside running or measuring.
+- The engineering choices that belong to the agent now include test strategy, performance approach, and trade-offs that leave the requirements unchanged. The agent does not ask the user to approve them.
+
+### Added
+
+- A pair of examples marking the boundary between rules 6 and 7: caching an API goes to `poteto-mode`, an offline mode goes to `brainstorming`.
+
+### Documentation
+
+- The README compatibility table no longer names a version. Every release is checked by hand on Claude Code and Cursor before it is pushed.
+
 ## 0.2.6
 
 ### Added

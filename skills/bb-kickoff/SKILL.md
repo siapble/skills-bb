@@ -2,7 +2,7 @@
 name: bb-kickoff
 description: Use when starting any development task, before writing code or asking clarifying questions, to decide whether the work should go through brainstorming, poteto-mode, or be done directly.
 metadata:
-  version: 0.2.6
+  version: 0.2.7
 ---
 
 # Kickoff
@@ -43,8 +43,8 @@ Check the rules in order. The first match wins.
 | 3 | Judged from the request as stated: a one-file change with an obvious approach; an edit to existing docs or config that changes no behavior, even across files; a question of fact about this codebase answerable by reading. See the exclusions below | `direct` |
 | 4 | The deliverable is not code (a process, a new document); git presence does not decide, and an operation on a running system is not this kind of deliverable | `brainstorming` when a human still decides what it says, `direct` when it records something that exists (a checklist for an established procedure) or fixes or changes an existing one |
 | 5 | Not building something new: a bug, a performance problem, a refactor, an investigation the user asked for, pull request upkeep, work from another session, unattended work with no decision left for a human, or an engineering operation (a deploy, release, deployment procedure, infrastructure maintenance, config change) whose objective and procedure are clear and leave no product or architecture decision | `poteto-mode` |
-| 6 | New or changed behavior, or an engineering operation, where a human still has to decide something: who it is for, scope, preference, what success looks like, which of two conflicting requirements wins, or a product or architecture choice the operation depends on | `brainstorming` |
-| 7 | New or changed behavior with nothing left for a human to decide. Open questions that can be settled by running or measuring something count as nothing left | `poteto-mode` |
+| 6 | New or changed behavior, or an engineering operation, where a human still has to decide something: who it is for, scope, priorities, preference, acceptance criteria not already set, which of two conflicting requirements wins, or an architecture choice that changes cost, vendors, or what users get, or is hard to reverse | `brainstorming` |
+| 7 | New or changed behavior with nothing left for a human to decide. Open questions that reading code, research, or running or measuring something can settle count as nothing left | `poteto-mode` |
 
 Rule 3 does not match:
 
@@ -62,7 +62,7 @@ A bug is `direct` under rule 3 only when its location is known and the fix is ob
 
 A document describing an engineering operation is a non-code deliverable under rule 4. Performing or automating that operation belongs to rule 5 or 6.
 
-Engineering choices (library, structure, naming, test layout) are not the human's decisions; only product choices, conflicting requirements, and irreversible changes are. An engineering operation does not go to `brainstorming` only because it touches production.
+Engineering choices (a library within the project's constraints, code structure, naming, test strategy, performance approach, trade-offs that leave the requirements unchanged) are the agent's; do not ask the user to approve them. Only product choices, conflicting requirements, and the architecture choices in rule 6 are the human's. An engineering operation does not go to `brainstorming` only because it touches production.
 
 A route the user named is never swapped, and high risk is not a reason to question it; if it cannot finish the task (for example `direct` where a product decision is open), no route fits.
 
@@ -85,6 +85,8 @@ When no route fits, say why in one sentence, ask one question (for example, deci
 | "Write a runbook for the deploy procedure we use" | `direct` (rule 4) | Not required |
 | "Write the billing export spec; its content is still open" | `brainstorming` (rule 4) | Not required |
 | "Build the notification system exactly as specified in docs/notifications-spec.md" | `poteto-mode` (rule 7) | Not required |
+| "Add caching to the product API" | `poteto-mode` (rule 7): which cache is an engineering choice | Not required |
+| "Add offline mode to the app" | `brainstorming` (rule 6): what works offline is a product decision | Not required |
 | "Revoke the live payment API key; no replacement exists" | `brainstorming` (rule 2) | Required: destructive |
 | "Add a user export, do not use brainstorming; the format is undecided" | None: no route fits | Not applicable |
 
