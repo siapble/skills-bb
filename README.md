@@ -96,7 +96,7 @@ Before routing, `bb-kickoff` checks whether the task includes an operation that 
 |---|---|---|
 | Low risk or reversible | Local code, local config, preparing deployment commands without running them | Nothing extra |
 | High impact, recoverable | A production deploy or a release with a workable rollback, an infrastructure or operational config change with a tested recovery path, rotating a credential with a tested replacement and an overlap period | Normal routing. Authorization required, unless you asked for this exact operation and the agent has checked in the repository that a tested rollback works for it |
-| Destructive or irreversible | Permanently deleting data, a destructive migration with no workable recovery path, destroying infrastructure that cannot be rebuilt, rewriting shared Git history, revoking a live credential with no working replacement or no way to recover access | Authorization required |
+| Destructive or irreversible | Permanently deleting data, a destructive migration with no workable recovery path, destroying infrastructure that cannot be rebuilt, rewriting shared Git history, revoking a live credential or access that an active service still needs, with no working replacement or recovery path | Authorization required |
 
 The agent judges an operation by what it would actually break and whether it can be undone, not by its name. A credential rotation is recoverable when the new credential is tested and services switch over before the old one stops working. Revoking a credential that something still needs, with no way back, is destructive. A rollback plan that is only claimed does not count. The agent checks that the recovery path would work for this operation, and asks for authorization when it cannot confirm it.
 
@@ -112,8 +112,8 @@ When authorization is required, the agent still investigates, reviews, plans, an
 |---|---|---|
 | 1 | You asked for `direct`, `brainstorming`, or `poteto-mode` by name, even for a high-risk task | the one you asked for |
 | 2 | A destructive or irreversible operation on a shared or production system, as the safety boundary defines it | `brainstorming` |
-| 3 | A one-file change with an obvious fix, a docs or config edit that changes no behavior, or a question of fact about this codebase the agent can answer by reading, including how existing code works | `direct` |
-| 4 | The result is not code. Having a git repository or not does not decide the route. An operation on a running system does not count here | `brainstorming` when you still have to decide what it says, `direct` when it records something that already exists, such as a checklist for an established procedure, or fixes or changes an existing one |
+| 3 | A one-file change with an obvious fix, an edit to existing docs or config that changes no behavior, or a question of fact about this codebase the agent can answer by reading, including how existing code works | `direct` |
+| 4 | The result is not code, such as a process or a new document. Having a git repository or not does not decide the route. An operation on a running system does not count here | `brainstorming` when you still have to decide what it says, `direct` when it records something that already exists, such as a checklist for an established procedure, or fixes or changes an existing one |
 | 5 | A bug, a slowdown, a refactor, an investigation you asked for, pull request upkeep, picking up work from another session, a task to run unattended with nothing left for you to decide, or an engineering operation such as a deploy or a release whose goal and procedure are clear | `poteto-mode` |
 | 6 | New or changed behavior, or an engineering operation, and you still have to decide who it is for, how far it goes, what done means, which of two conflicting requirements wins, or a product or architecture choice | `brainstorming` |
 | 7 | New or changed behavior with nothing left for you to decide, including questions the agent can answer by running or measuring something | `poteto-mode` |
@@ -129,6 +129,10 @@ Rule 3 is judged from the request alone. It does not apply when:
 - the task changes a shared or production system.
 
 Editing a document that only mentions these subjects is still `direct`.
+
+A bug is `direct` under rule 3 only when its location is known and the fix is obvious from the request. Otherwise, it belongs to rule 5.
+
+A document describing an engineering operation is a non-code deliverable under rule 4. Performing or automating that operation belongs to rule 5 or 6.
 
 A deploy or release does not go to `brainstorming` just because it touches production. Whether the agent may run it is the safety boundary's call, not the route's.
 
@@ -152,6 +156,8 @@ When nothing fits, the agent says why and asks you one question, such as making 
 | "Fix the off-by-one bug on line 42 of src/page.ts by changing `<` to `<=`" | `direct` | 3 |
 | "How does the login flow work in this repo?" | `direct` | 3 |
 | "Rename the local variable tmp to retryCount in src/net/retry.ts" | `direct` | 3 |
+| "Write a runbook for the deploy procedure we use" | `direct` | 4 |
+| "Write the billing export spec; its content is still open" | `brainstorming` | 4 |
 | "The app crashes when I log in" | `poteto-mode` | 5 |
 | "This SQL query takes 40 seconds. Make it faster." | `poteto-mode` | 5 |
 | "Research whether we need Redis for session storage" | `poteto-mode` | 5 |
