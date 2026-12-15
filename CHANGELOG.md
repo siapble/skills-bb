@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.8
+
+### Changed
+
+- superpowers 7.1.0 lets `brainstorming` finish some work without a plan: a change it showed whole and the user approved, or a standalone one-file tool. `bb-kickoff` lets it finish and hands nothing over.
+- When the user skips the brainstorming questions and says to just build it, the agent makes the same choice as for an approved plan: `poteto-mode` when the work touches more than one file or must be verified against the running system. The `/poteto-mode` command for a hidden skill then carries the request instead of a plan path.
+- A small approved plan is implemented by the agent itself. `writing-plans` 7.1.0 no longer proposes an executor in the plan, so "as the plan proposes" had nothing to follow.
+- The report at the end applies to any task that changed code, whichever route built it, including a change `brainstorming` made itself and a small plan the agent implemented.
+- The README names the versions the rules were last checked against: superpowers 7.1.0 and pstack-claude 0.9.188.
+
 ## 0.2.7
 
 ### Changed

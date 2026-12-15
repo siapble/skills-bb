@@ -190,7 +190,9 @@ Before it starts a later task, the agent checks whether an earlier one changed w
 
 ## After brainstorming
 
-`brainstorming` ends with a written plan that you approve. If that plan touches more than one file, or has to be checked against the running system, `bb-kickoff` tells the agent to build it through `poteto-mode`. When `poteto-mode` can only be started by you, the agent gives you the `/poteto-mode` command with the approved plan's file path. Smaller plans are built the way the plan itself proposes.
+`brainstorming` usually ends with a written plan that you approve. If that plan touches more than one file, or has to be checked against the running system, `bb-kickoff` tells the agent to build it through `poteto-mode`. The agent builds smaller plans itself. When `poteto-mode` can only be started by you, the agent gives you the `/poteto-mode` command with the approved plan's file path.
+
+For a small change, `brainstorming` may show you the whole edit, or build a standalone one-file tool, and make it itself once you agree. There is no plan then, and `bb-kickoff` lets it finish. If you skip its questions and say to just build it, the agent makes the same choice as for a plan, and the `/poteto-mode` command carries your request instead of a plan path.
 
 ## Make agents call bb-kickoff
 
@@ -219,7 +221,7 @@ Whether the agent can start `poteto-mode` itself depends on the pstack copy. Wit
 - The agent's choice comes from a language model, so the same request can be routed differently on different runs.
 - Nothing forces an agent to call `bb-kickoff`. The `AGENTS.md` line makes it likely, not certain.
 - This repository has no automated routing tests.
-- The rules were written against superpowers and pstack as of November 2026. If either changes how it works, the rules may need updating.
+- The rules were last checked against superpowers 7.1.0 and pstack-claude 0.9.188 (December 2026). If either changes how it works, the rules may need updating.
 - The install commands for Claude Code and Cursor plugins were checked against installed copies, not run on a clean machine.
 
 ## Cost

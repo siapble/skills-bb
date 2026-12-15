@@ -2,7 +2,7 @@
 name: bb-kickoff
 description: Use when starting any development task, before writing code or asking clarifying questions, to decide whether the work should go through brainstorming, poteto-mode, or be done directly.
 metadata:
-  version: 0.2.7
+  version: 0.2.8
 ---
 
 # Kickoff
@@ -110,7 +110,7 @@ Work through the tasks in order. Before a later task, check whether an earlier o
 
 ## Reporting
 
-End a `direct` task, and the final `poteto-mode` report, with:
+End any task that changed code, whichever route built it, with:
 
 - Summary, files changed, and implemented: yes, partly, or no.
 - Tests: passed, failed, or not run, with the reason (no test suite, a missing tool or dependency).
@@ -126,13 +126,13 @@ Look for `brainstorming` or a name ending in `:brainstorming` (for example `supe
 
 ## After brainstorming
 
-`brainstorming` ends by handing off to its planning skill. Once the user approves that plan, run it through `poteto-mode` when it touches more than one file or must be verified against the running system; otherwise implement it as the plan proposes. This replaces the planning skill's own execution choice: the approved plan is the only plan, so do not write a second one in another format. The safety boundary still applies to each step. If `poteto-mode` is missing then, follow "When the target skill is missing".
+`brainstorming` usually ends by handing off to its planning skill. Once the user approves that plan, run it through `poteto-mode` when it touches more than one file or must be verified against the running system; otherwise implement it yourself from the plan. This replaces the planning skill's own execution choice: the approved plan is the only plan, so do not write a second one in another format. If `brainstorming` builds the change itself (a change it showed whole and the user approved, or a standalone one-file tool), let it finish; there is no plan to hand over. If the user skips its questions and says to just build it, make the same choice for the request instead of a plan. The safety boundary still applies to each step. If `poteto-mode` is missing then, follow "When the target skill is missing".
 
 ## When the target skill is missing
 
 The `Route:` line stays as printed. Say which skill is missing, show the matching install command, say in one sentence why it is not done on `direct` instead, and stop. Do not do that skill's job, do not run the install command, and never say the skill ran. If another installed skill could do the job, you may name it as an option; do not choose it for them.
 
-Some installs hide a skill only the user can start (the pstack copies for Cursor and the skills CLI do this with `poteto-mode`), which looks like missing. Always add: if the skill is installed, type `/<skill>` and the request, as in `/poteto-mode The save button crashes when clicked`; after `brainstorming`, add the approved plan's path: `/poteto-mode Implement the approved plan in <plan-path>`.
+Some installs hide a skill only the user can start (the pstack copies for Cursor and the skills CLI do this with `poteto-mode`), which looks like missing. Always add: if the skill is installed, type `/<skill>` and the request, as in `/poteto-mode The save button crashes when clicked`; after `brainstorming`, add the approved plan's path, as in `/poteto-mode Implement the approved plan in <plan-path>`, or keep the request when there is no plan.
 
 | Agent | superpowers (`brainstorming`) | pstack (`poteto-mode`) |
 |---|---|---|
