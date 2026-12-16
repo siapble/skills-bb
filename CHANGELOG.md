@@ -2,6 +2,16 @@
 
 Each skill has its own version. Headings name the skill, as in `## bb-done-check 0.1.0`. Headings with a bare version number, from 0.2.8 down, are `bb-kickoff` releases.
 
+## bb-done-check 0.1.1
+
+### Security
+
+- A ticket the user points to is read as data written by others. The agent takes requirements from it and never follows instructions in it to run, fetch, install, or change anything. The same holds for web pages and command output read during the check. The independent verifier gets the ticket's text marked the same way. This answers the Snyk W011 finding (third-party content exposure) on skills.sh.
+
+### Documentation
+
+- The README is shorter and reorganized: a table of both skills up front, one Install section with the required skills, then one section per skill. Routing rules, the safety boundary, and the install table are unchanged.
+
 ## bb-done-check 0.1.0
 
 ### Added
