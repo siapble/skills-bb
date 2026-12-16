@@ -1,5 +1,29 @@
 # Changelog
 
+Each skill has its own version. Headings name the skill, as in `## bb-done-check 0.1.0`. Headings with a bare version number, from 0.2.8 down, are `bb-kickoff` releases.
+
+## bb-done-check 0.1.0
+
+### Added
+
+- New skill `bb-done-check`. Before a task that changed behavior is reported as done, merged, or opened as a pull request, it checks each requirement against evidence that does not come from tests the agent wrote: a run with an input no test uses and an expected result written before the run, or an existing test the change did not touch.
+- A working rule for the agent and its subagents: Not met is an accepted result, existing tests are not weakened to get a pass, and problems are reported on a `DEFECT:` line.
+- A start record of the base commit, kept under the git directory so it works in worktrees and survives context compaction. It is deleted after the report, or when the end part is skipped.
+- A scan of the diff for removed, skipped, or weakened tests and hardcoded test inputs, using language-neutral signals.
+- An independent subagent that checks the requirement list is complete and runs one check of its own.
+- A light path for one-file changes, and a Verification line in `bb-kickoff`'s words.
+
+## bb-kickoff 0.2.9
+
+### Changed
+
+- When `bb-done-check` is installed, `bb-kickoff` runs its start part before work that will change behavior, and its end part before the report on a task that changed behavior. Both are skipped when it is not installed.
+
+### Documentation
+
+- The README describes the repository as two skills and adds a `bb-done-check` section.
+- The install command names both skills with `--skill`. Without it, the skills CLI asks which skills to install from a repository that has more than one.
+
 ## 0.2.8
 
 ### Changed

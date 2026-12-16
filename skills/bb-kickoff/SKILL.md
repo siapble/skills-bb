@@ -2,7 +2,7 @@
 name: bb-kickoff
 description: Use when starting any development task, before writing code or asking clarifying questions, to decide whether the work should go through brainstorming, poteto-mode, or be done directly.
 metadata:
-  version: 0.2.8
+  version: 0.2.9
 ---
 
 # Kickoff
@@ -102,7 +102,7 @@ When no route fits, say why in one sentence, ask one question (for example, deci
 
    If an assumption decided the route, add `Assumes: <assumption>` below. If authorization is required, add `Authorization: required before <operation>` below, under `Assumes:` when both apply. With several tasks, keep each task's lines under its own `Route:` line. The user may overrule the route.
 4. Unless the route is `direct`, find the target skill (see below). If it is missing, follow "When the target skill is missing".
-5. Invoke the target skill and follow it. For `direct`, do the work. Finish with the report under Reporting.
+5. When `bb-done-check` is installed and the task will change behavior, run its start part before the work. Invoke the target skill and follow it. For `direct`, do the work. Finish with the report under Reporting.
 
 ## Several tasks
 
@@ -119,6 +119,8 @@ End any task that changed code, whichever route built it, with:
 - Remaining risks.
 
 Passed means you ran it this session and it passed. Use checks that fit the project. If `poteto-mode` already produced this evidence, report it instead of re-running.
+
+When `bb-done-check` is installed and the task changed behavior, run its end part before this report; its results fill the Tests, Build, and Verification lines.
 
 ## Finding the target skill
 

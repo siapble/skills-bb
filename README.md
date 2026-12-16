@@ -2,7 +2,12 @@
 
 [![skills.sh](https://skills.sh/b/siapble/skills-bb)](https://skills.sh/siapble/skills-bb)
 
-`bb-kickoff` is an agent skill that decides how a development task should be handled before the agent starts on it.
+This repository has two agent skills:
+
+- `bb-kickoff` decides how a development task should be handled before the agent starts on it.
+- `bb-done-check` checks, before a task is reported as done, that each requirement is backed by evidence that does not come from tests the agent wrote. See [bb-done-check](#bb-done-check).
+
+Most of this README is about `bb-kickoff`.
 
 ## The problem
 
@@ -39,10 +44,10 @@ The full rules are in [Rules](#rules).
 ## Install
 
 ```bash
-npx skills add siapble/skills-bb -a claude-code cursor --copy
+npx skills add siapble/skills-bb --skill bb-kickoff bb-done-check -a claude-code cursor --copy
 ```
 
-The skills CLI asks for Node.js 22.20 or later.
+This installs both skills. To install one, name only that skill after `--skill`. Without `--skill`, the CLI asks which skills to install and selects none for you. The skills CLI asks for Node.js 22.20 or later.
 
 ## Required skills
 
@@ -204,6 +209,32 @@ Before starting any development task, invoke the bb-kickoff skill first, before 
 
 Cursor reads `AGENTS.md`. For Claude Code, add `@AGENTS.md` to the project's `CLAUDE.md`.
 
+## bb-done-check
+
+### The problem
+
+Agents report work as done when the tests pass. When the same agent wrote or edited those tests, that proves little. Research in 2025 and 2026 found agents editing or skipping tests, hardcoding the inputs tests use, and, far more often and mostly without intent, writing code that passes the visible tests but fails on new inputs or when features are used together.
+
+### What it does
+
+- **At the start of a task**, it gives the agent a working rule: Not met is an accepted result, and existing tests must not be weakened to get a pass. Problems are reported on a `DEFECT:` line. It also records the commit the work starts from.
+- **Before the task is reported, merged, or opened as a pull request**, it:
+  - lists the requirements from your words, the spec, or the plan, never from the agent's own summary;
+  - runs the full test suite and the build;
+  - scans the diff for tests that were removed, skipped, or weakened, and for hardcoded test inputs;
+  - asks for evidence for each requirement: either a run with an input that appears in no test, with the expected result written down before the run, or an existing test the change did not touch;
+  - has a separate subagent check that no requirement is missing and run one check of its own.
+
+Each requirement ends as Met, Not met, or Not verified. The result fills the Tests, Build, and Verification lines of the `bb-kickoff` report, using the same words: `verified`, `partially verified`, `not verified`, or `blocked`. A one-file change with no test changes takes a lighter path and ends as `verified (self-assessed)` at best.
+
+When `bb-done-check` is installed, `bb-kickoff` runs both parts for a task that changes behavior. On its own, `bb-done-check` runs only before the report, so the working rule starts late.
+
+### What verified means
+
+`verified` means the checks found no gap. It does not mean you can skip review. The agent picks its own test inputs and writes its own evidence log, so the skill catches over-optimistic or incomplete work, not an agent set on cheating. The gaps list at the end of each report is what you still need to look at.
+
+The skill never runs anything against production. It asks before using an existing local database, and before anything with outside effects such as email or payments.
+
 ## Agent compatibility
 
 | Agent | Installs with the skills CLI | Finds the skill | Routing inspected | Full workflow verified |
@@ -213,6 +244,8 @@ Cursor reads `AGENTS.md`. For Claude Code, add `@AGENTS.md` to the project's `CL
 | Codex | Not tested | Not tested | Not tested | Not tested |
 
 The maintainer checks every release by hand on Claude Code and Cursor before pushing it. "Full workflow verified" means a task was followed from the `Route:` line through the target skill to its final report.
+
+The table covers `bb-kickoff`. `bb-done-check` 0.1.0 is new and has not yet been tried on real tasks.
 
 Whether the agent can start `poteto-mode` itself depends on the pstack copy. With `pstack-claude` on Claude Code it can. With the Cursor plugin or the skills CLI copy it cannot, so you type `/poteto-mode`.
 
@@ -230,7 +263,7 @@ Whether the agent can start `poteto-mode` itself depends on the pstack copy. Wit
 
 ## Contributing
 
-Read [AGENTS.md](AGENTS.md) first. Change a rule in `skills/bb-kickoff/SKILL.md` and this README together, and run the checks listed in `AGENTS.md` before you open a pull request.
+Read [AGENTS.md](AGENTS.md) first. Change a rule in `skills/bb-kickoff/SKILL.md` and this README together, update this README when `skills/bb-done-check/SKILL.md` changes what it checks or reports, and run the checks listed in `AGENTS.md` before you open a pull request.
 
 ## Version history
 
