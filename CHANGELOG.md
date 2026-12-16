@@ -2,6 +2,24 @@
 
 Each skill has its own version. Headings name the skill, as in `## bb-done-check 0.1.0`. Headings with a bare version number, from 0.2.8 down, are `bb-kickoff` releases.
 
+## bb-done-check 0.1.2
+
+### Changed
+
+- Fixed the Light path eligibility and scan signals: check eligibility after step B (one source file changed, no test-side file changed), scan the signals that can appear outside a test file (2, 6, 7, 9, 10, and 11, since package, build, and CI files can hold an allow-no-tests flag, retries, or a loosened gate) instead of test-side signals 1–4, and switch to the full path if any hit is Justified.
+- Clarified Type A holdout checks for fixed input domains (booleans, enums, fixed flags): vary the surrounding data, id, or combination and prove that novel part has 0 matches.
+
+### Documentation
+
+- Trimmed the unreferenced research sentence from the `bb-done-check` intro in `README.md`.
+- The README says the working rule is given right before implementation starts, matching `bb-kickoff` 0.2.10.
+
+## bb-kickoff 0.2.10
+
+### Changed
+
+- Clarified when `bb-done-check`'s start part runs: right before implementation begins, not before `brainstorming` and not when stopping for a missing or hidden skill.
+
 ## bb-done-check 0.1.1
 
 ### Security

@@ -129,9 +129,9 @@ Once you approve the plan `brainstorming` writes, the agent builds it through `p
 
 ## bb-done-check
 
-Agents report work as done when the tests pass, which proves little when the same agent wrote those tests. Research in 2025 and 2026 found agents editing or skipping tests, hardcoding test inputs, and, far more often and mostly without intent, writing code that fails on new inputs or when features are used together.
+Agents report work as done when the tests pass, which proves little when the same agent wrote those tests.
 
-- **At the start of a task** it gives the agent, and every subagent that writes code, a working rule: Not met is an accepted result, existing tests are not weakened to get a pass, and problems go on a `DEFECT:` line. It also records the commit the work starts from.
+- **Right before implementation starts** it gives the agent, and every subagent that writes code, a working rule: Not met is an accepted result, existing tests are not weakened to get a pass, and problems go on a `DEFECT:` line. It also records the commit the work starts from.
 - **Before the task is reported, merged, or opened as a pull request** it:
   - lists the requirements from your words, the spec, or the plan, never from the agent's own summary;
   - runs the full test suite and the build;

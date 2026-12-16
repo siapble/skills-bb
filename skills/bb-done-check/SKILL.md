@@ -2,7 +2,7 @@
 name: bb-done-check
 description: Use before reporting a whole task that changed behavior as done, and before merging it or opening a pull request for it, to check each requirement against evidence that does not come from tests the agent wrote or changed.
 metadata:
-  version: 0.1.1
+  version: 0.1.2
 ---
 
 # Done check
@@ -112,7 +112,7 @@ New tests for new behavior are expected. They support a row; they never make it 
 
 A row is **Met** only with type A or type B evidence from this session.
 
-**Type A: holdout check.** Exercise the row's behavior with an input that appears nowhere in the test side, the source lines the diff added, or new untracked source files. Prove it with a grep that returns 0 matches in all three places, and record the grep. For each check, record:
+**Type A: holdout check.** Exercise the row's behavior with an input that appears nowhere in the test side, the source lines the diff added, or new untracked source files. Prove it with a grep that returns 0 matches in all three places, and record the grep. When the input domain is fixed (a boolean, enum, or fixed flag), vary the surrounding data, id, or combination instead and prove that novel part has 0 matches. For each check, record:
 
 1. the input;
 2. the expected result, written before you run, from the requirement and data you know (in a disposable environment, seed the data yourself, with ids no test uses);
@@ -156,7 +156,7 @@ The stricter status wins unless you bring new evidence, which goes once to a fre
 
 ### Light path
 
-Use it when, after step D, exactly one source file changed, no test-side file changed, and no hit is Justified. Run A, B, and C. Run D only for signals 1–4. Give each row type A or type B evidence. Skip the combined holdout and step F.
+Use it when step B shows exactly one source file changed and no test-side file changed. Run A, B, and C. Run D only for the signals that can appear outside a test file: 2, 6, 7, 9, 10, and 11 (package, build, and CI files can hold an allow-no-tests flag, retries, or a loosened gate). If any hit is Justified, switch to the full path. Give each row type A or type B evidence. Skip the combined holdout and step F.
 
 ### G. Report
 
